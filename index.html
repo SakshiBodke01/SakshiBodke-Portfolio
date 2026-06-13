@@ -19,9 +19,9 @@
             --card-bg: #FFFFFF;
             --text-color: #1a1a2e;
             --text-muted: #555566;
-            --accent-color: #6C63FF;       /* Soft Violet */
+            --accent-color: #6C63FF;
             --accent-hover: #554ee5;
-            --highlight-color: #0D9488;    /* Warm Teal */
+            --highlight-color: #0D9488;
             --highlight-hover: #0b7a70;
             --border-color: #E2E8F0;
             --shadow-subtle: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
@@ -181,16 +181,16 @@
             transition: all var(--transition-speed);
         }
 
-        /* Hero Section */
+        /* =====================================================
+           HERO SECTION — Full-width centered layout (no form)
+           ===================================================== */
         .hero {
             min-height: 100vh;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding-top: 100px;
-            gap: 40px;
+            justify-content: center;
+            padding-top: 70px;
             background-color: #FAFAFA;
-            /* Geometric SVG Pattern background */
             background-image: radial-gradient(#6c63ff0d 1px, transparent 1px), radial-gradient(#0d94880d 1px, transparent 1px);
             background-size: 40px 40px;
             background-position: 0 0, 20px 20px;
@@ -199,16 +199,20 @@
         }
 
         .hero-content {
-            flex: 1.2;
             display: flex;
             flex-direction: column;
+            align-items: center;
+            text-align: center;
             gap: 24px;
+            max-width: 800px;
+            padding: 60px 24px;
         }
 
         .hero-brand-area {
             display: flex;
             align-items: center;
-            gap: 24px;
+            justify-content: center;
+            gap: 28px;
         }
 
         .hero-logo {
@@ -223,8 +227,8 @@
         }
 
         .avatar-placeholder {
-            width: 120px;
-            height: 120px;
+            width: 130px;
+            height: 130px;
             border-radius: 50%;
             background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(13, 148, 136, 0.1));
             border: 3px solid var(--accent-color);
@@ -241,24 +245,22 @@
             color: var(--accent-color);
         }
 
-
-
         .hero-badge {
             display: inline-flex;
             align-items: center;
-            padding: 6px 14px;
+            gap: 8px;
+            padding: 6px 16px;
             background-color: rgba(13, 148, 136, 0.08);
             color: var(--highlight-color);
             border-radius: 30px;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-weight: 600;
-            width: fit-content;
             border: 1px solid rgba(13, 148, 136, 0.15);
         }
 
         .hero-title {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: 3.5rem;
+            font-size: 3.8rem;
             line-height: 1.15;
             color: var(--text-color);
         }
@@ -268,17 +270,50 @@
         }
 
         .hero-subtitle {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             color: var(--text-muted);
             font-weight: 400;
-            max-width: 580px;
+            max-width: 620px;
+            line-height: 1.7;
+        }
+
+        /* Quick-stats strip */
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .hero-stat-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .hero-stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
         .hero-actions {
             display: flex;
             gap: 16px;
-            margin-top: 12px;
+            margin-top: 8px;
             flex-wrap: wrap;
+            justify-content: center;
         }
 
         /* Buttons */
@@ -287,7 +322,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 12px 24px;
+            padding: 13px 28px;
             font-size: 0.95rem;
             font-weight: 600;
             border-radius: 8px;
@@ -320,66 +355,6 @@
             border-color: var(--accent-color);
             color: var(--accent-color);
             transform: translateY(-2px);
-        }
-
-        .hero-form-container {
-            flex: 0.9;
-            background-color: var(--card-bg);
-            border-radius: 16px;
-            padding: 32px;
-            box-shadow: var(--shadow-subtle);
-            border: 1px solid var(--border-color);
-            position: relative;
-            z-index: 10;
-        }
-
-        .hero-form-container h3 {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .hero-form-container h3 i {
-            color: var(--highlight-color);
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: var(--text-muted);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 10px 14px;
-            font-family: inherit;
-            font-size: 0.9rem;
-            background-color: var(--bg-color);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            outline: none;
-            color: var(--text-color);
-            transition: all var(--transition-speed);
-        }
-
-        .form-control:focus {
-            border-color: var(--accent-color);
-            background-color: white;
-            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
-        }
-
-        textarea.form-control {
-            resize: none;
-            height: 90px;
         }
 
         /* About & Strengths */
@@ -559,7 +534,7 @@
             font-weight: 600;
         }
 
-        /* Skills badges section */
+        /* Skills */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -705,7 +680,7 @@
             transform: translateX(4px);
         }
 
-        /* Certificates Minimal Grid */
+        /* Certificates */
         .certs-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -756,16 +731,16 @@
             font-weight: 500;
         }
 
-        /* Contact Details Section block */
+        /* Contact Section */
         .contact-block {
             background-color: #F3F4F6;
             border-radius: 16px;
-            padding: 48px;
+            padding: 56px;
             border: 1px solid var(--border-color);
             box-shadow: var(--shadow-subtle);
             display: grid;
             grid-template-columns: 1.2fr 1fr;
-            gap: 48px;
+            gap: 56px;
             align-items: center;
         }
 
@@ -853,9 +828,59 @@
         .contact-form-block {
             background-color: white;
             border-radius: 12px;
-            padding: 30px;
+            padding: 36px;
             box-shadow: var(--shadow-subtle);
             border: 1px solid var(--border-color);
+        }
+
+        .contact-form-block h4 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-form-block h4 i {
+            color: var(--accent-color);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            outline: none;
+            color: var(--text-color);
+            transition: all var(--transition-speed);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+        }
+
+        textarea.form-control {
+            resize: none;
+            height: 100px;
         }
 
         /* Footer */
@@ -880,7 +905,7 @@
             transform: translateY(0);
         }
 
-        /* Modal styling */
+        /* Modal */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -964,7 +989,7 @@
             margin-bottom: 6px;
         }
 
-        /* Success Toast */
+        /* Toast */
         .toast {
             position: fixed;
             bottom: 30px;
@@ -989,46 +1014,27 @@
             opacity: 1;
         }
 
-        /* Mobile Responsive Styles */
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
         @media (max-width: 992px) {
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding-top: 120px;
-                padding-bottom: 60px;
-                gap: 48px;
-            }
-
-            .hero-brand-area {
-                justify-content: center;
-            }
-
-            .hero-badge {
-                margin: 0 auto;
-            }
-
-            .hero-subtitle {
-                margin: 0 auto;
-            }
-
-            .hero-actions {
-                justify-content: center;
-            }
-
-            .hero-form-container {
-                width: 100%;
-                max-width: 500px;
+            .hero-title {
+                font-size: 3rem;
             }
 
             .contact-block {
                 grid-template-columns: 1fr;
                 gap: 40px;
-                padding: 32px;
+                padding: 40px 32px;
             }
 
             .contact-info {
                 align-items: center;
                 text-align: center;
+            }
+
+            .contact-list {
+                align-items: center;
             }
         }
 
@@ -1083,6 +1089,14 @@
                 transform: translateY(-8px) rotate(-45deg);
             }
 
+            .hero-title {
+                font-size: 2.6rem;
+            }
+
+            .hero-stats {
+                gap: 28px;
+            }
+
             .timeline::after {
                 left: 31px;
             }
@@ -1112,12 +1126,12 @@
                 right: auto;
             }
 
-            .hero-title {
-                font-size: 2.5rem;
+            .contact-block {
+                padding: 28px 20px;
             }
         }
 
-        /* PRINT STYLES - Dynamic Custom CV Generation */
+        /* PRINT STYLES */
         @media print {
             body {
                 background-color: white;
@@ -1127,7 +1141,6 @@
             }
 
             .navbar, 
-            .hero-form-container, 
             .hero-actions,
             .contact-form-block,
             .btn,
@@ -1136,6 +1149,7 @@
             .toast,
             .hamburger,
             .hero-badge,
+            .hero-stats,
             .nav-brand img {
                 display: none !important;
             }
@@ -1180,11 +1194,14 @@
 
             .hero-content {
                 display: block !important;
+                text-align: left !important;
+                padding: 0 !important;
             }
 
             .hero-brand-area {
                 gap: 15px;
                 margin-bottom: 10px;
+                justify-content: flex-start !important;
             }
 
             .avatar-placeholder {
@@ -1202,14 +1219,16 @@
                 font-size: 22pt !important;
                 font-weight: bold;
                 margin-bottom: 5px;
+                text-align: left !important;
             }
 
             .hero-subtitle {
                 font-size: 11pt !important;
                 margin-bottom: 10px !important;
+                text-align: left !important;
+                max-width: 100% !important;
             }
 
-            /* Print Contact Details Row */
             .print-contact-row {
                 display: flex !important;
                 justify-content: space-between;
@@ -1278,7 +1297,6 @@
                 font-weight: 500;
             }
 
-            /* Timeline print */
             .timeline::after {
                 display: none;
             }
@@ -1311,7 +1329,6 @@
                 margin-bottom: 2px !important;
             }
 
-            /* Skills print */
             .skills-grid {
                 grid-template-columns: 1fr 1fr !important;
                 gap: 15px !important;
@@ -1336,7 +1353,6 @@
                 font-size: 8.5pt !important;
             }
 
-            /* Projects print */
             .projects-grid {
                 display: block !important;
             }
@@ -1372,7 +1388,6 @@
                 font-size: 7.5pt !important;
             }
 
-            /* Certs print */
             .certs-grid {
                 grid-template-columns: 1fr 1fr !important;
                 gap: 8px !important;
@@ -1392,7 +1407,6 @@
                 font-size: 9.5pt !important;
             }
 
-            /* Contact Block print */
             .contact-block {
                 display: block !important;
                 background: none !important;
@@ -1467,13 +1481,12 @@
         </button>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section — centered, no form -->
     <section class="hero" id="hero">
         <div class="hero-content fade-in">
             <div class="hero-brand-area">
                 <img src="logo.png" alt="SB Logo" class="hero-logo">
                 <div class="avatar-placeholder">
-                    <!-- Profile avatar image -->
                     <img src="avatar.jpg" alt="Sakshi Keshav Bodke Profile" style="width: 100%; height: 100%; object-fit: cover; object-position: center 15%;">
                 </div>
             </div>
@@ -1482,6 +1495,27 @@
             <p class="hero-subtitle">
                 An analytical thinker and aspiring Data Scientist based in Pune, India. Skilled in Machine Learning, Exploratory Data Analysis, and Web Development.
             </p>
+
+            <!-- Quick stats strip -->
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-value">8.57</span>
+                    <span class="hero-stat-label">CGPA</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value">3+</span>
+                    <span class="hero-stat-label">Projects</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value">7+</span>
+                    <span class="hero-stat-label">Certifications</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value">6+</span>
+                    <span class="hero-stat-label">Technologies</span>
+                </div>
+            </div>
+
             <div class="hero-actions">
                 <button onclick="downloadResume()" class="btn btn-primary">
                     <i class="fa-solid fa-download"></i> Download Resume
@@ -1490,26 +1524,6 @@
                     <i class="fa-regular fa-envelope"></i> Get in Touch
                 </a>
             </div>
-        </div>
-
-        <!-- Inline Contact Form in Hero -->
-        <div class="hero-form-container fade-in">
-            <h3><i class="fa-solid fa-paper-plane"></i> Quick Contact</h3>
-            <form id="hero-contact-form" onsubmit="handleFormSubmit(event, 'hero-contact-form')">
-                <div class="form-group">
-                    <label for="hero-name">Full Name</label>
-                    <input type="text" id="hero-name" class="form-control" required placeholder="John Doe">
-                </div>
-                <div class="form-group">
-                    <label for="hero-email">Email Address</label>
-                    <input type="email" id="hero-email" class="form-control" required placeholder="john@example.com">
-                </div>
-                <div class="form-group">
-                    <label for="hero-message">Message</label>
-                    <textarea id="hero-message" class="form-control" required placeholder="I'd love to chat about an internship opportunity..."></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
-            </form>
         </div>
     </section>
 
@@ -1565,7 +1579,6 @@
             <p>My educational background and achievements from Pune, India.</p>
         </div>
         <div class="timeline">
-            <!-- PCU -->
             <div class="timeline-item left">
                 <div class="timeline-content">
                     <span class="timeline-year">2023 – 2027</span>
@@ -1574,7 +1587,6 @@
                     <p class="timeline-detail">CGPA: 8.57 / 10.0</p>
                 </div>
             </div>
-            <!-- Symbiosis -->
             <div class="timeline-item right">
                 <div class="timeline-content">
                     <span class="timeline-year">2021 – 2023</span>
@@ -1583,7 +1595,6 @@
                     <p class="timeline-detail">Score: 71.67%</p>
                 </div>
             </div>
-            <!-- Lion's Club -->
             <div class="timeline-item left">
                 <div class="timeline-content">
                     <span class="timeline-year">2011 – 2021</span>
@@ -1602,7 +1613,6 @@
             <p>Categorized list of technologies, frameworks, and tools I work with.</p>
         </div>
         <div class="skills-grid">
-            <!-- Languages -->
             <div class="skill-category">
                 <h3><i class="fa-solid fa-code"></i> Languages</h3>
                 <div class="skill-badges">
@@ -1614,7 +1624,6 @@
                     <span class="skill-badge"><i class="fa-solid fa-r" style="color: #276DC3;"></i> R Language</span>
                 </div>
             </div>
-            <!-- Libraries -->
             <div class="skill-category">
                 <h3><i class="fa-solid fa-book"></i> Libraries & Frameworks</h3>
                 <div class="skill-badges">
@@ -1625,7 +1634,6 @@
                     <span class="skill-badge">Seaborn</span>
                 </div>
             </div>
-            <!-- Concepts -->
             <div class="skill-category">
                 <h3><i class="fa-solid fa-brain"></i> Domain Knowledge</h3>
                 <div class="skill-badges">
@@ -1635,7 +1643,6 @@
                     <span class="skill-badge">Model Development</span>
                 </div>
             </div>
-            <!-- Tools -->
             <div class="skill-category">
                 <h3><i class="fa-solid fa-screwdriver-wrench"></i> Developer Tools</h3>
                 <div class="skill-badges">
@@ -1656,7 +1663,6 @@
             <p>Practical application of concepts built during my academic coursework.</p>
         </div>
         <div class="projects-grid">
-            <!-- Spam Email Detector -->
             <div class="project-card">
                 <div class="project-header">
                     <h3>Spam Email Detector</h3>
@@ -1675,7 +1681,6 @@
                     </button>
                 </div>
             </div>
-            <!-- Data Analysis Dashboard -->
             <div class="project-card">
                 <div class="project-header">
                     <h3>Data Analysis Dashboard</h3>
@@ -1694,7 +1699,6 @@
                     </button>
                 </div>
             </div>
-            <!-- Aadhaar Analysis Platform -->
             <div class="project-card">
                 <div class="project-header">
                     <h3>Aadhaar Analysis Platform</h3>
@@ -1775,7 +1779,7 @@
         </div>
     </section>
 
-    <!-- Contact Details Section block -->
+    <!-- Contact Section -->
     <section id="contact" class="fade-in">
         <div class="contact-block">
             <div class="contact-info">
@@ -1800,8 +1804,9 @@
                 </a>
             </div>
 
-            <!-- Standard Clean Contact Form -->
+            <!-- Contact Form (moved here from hero) -->
             <div class="contact-form-block">
+                <h4><i class="fa-solid fa-paper-plane"></i> Send a Message</h4>
                 <form id="footer-contact-form" onsubmit="handleFormSubmit(event, 'footer-contact-form')">
                     <div class="form-group">
                         <label for="contact-name">Your Name</label>
@@ -1826,30 +1831,25 @@
         <p>&copy; <span id="current-year"></span> Sakshi Keshav Bodke. All rights reserved.</p>
     </footer>
 
-    <!-- Modals for Projects -->
+    <!-- Project Modals -->
     <div class="modal-overlay" id="project-modal" onclick="closeProjectModal(event)">
         <div class="modal-container" onclick="event.stopPropagation()">
             <button class="modal-close" onclick="closeProjectModal(event)">&times;</button>
             <h3 class="modal-title" id="modal-project-title">Project Title</h3>
-            <div class="modal-body" id="modal-project-body">
-                <!-- Content injected via JS -->
-            </div>
+            <div class="modal-body" id="modal-project-body"></div>
             <button class="btn btn-primary" onclick="closeProjectModal(event)">Close Window</button>
         </div>
     </div>
 
-    <!-- Toast message for form submissions -->
+    <!-- Toast -->
     <div class="toast" id="submit-toast">
         <i class="fa-solid fa-circle-check"></i>
         <span>Message sent successfully! Thank you.</span>
     </div>
 
-    <!-- JavaScript logic -->
     <script>
-        // Set Copyright Year
         document.getElementById('current-year').textContent = new Date().getFullYear();
 
-        // Sticky Navbar and Scroll Tracking
         window.addEventListener('scroll', function() {
             const navbar = document.getElementById('navbar');
             if (window.scrollY > 50) {
@@ -1860,7 +1860,6 @@
             trackActiveNavLink();
         });
 
-        // Mobile Nav Hamburger Toggle
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.getElementById('nav-links');
 
@@ -1869,7 +1868,6 @@
             navLinks.classList.toggle('active');
         });
 
-        // Close mobile nav when clicking a link
         document.querySelectorAll('.nav-links a').forEach(link => {
             link.addEventListener('click', () => {
                 hamburger.classList.remove('active');
@@ -1877,7 +1875,6 @@
             });
         });
 
-        // Track Active Scroll Link
         const sections = document.querySelectorAll('section');
         const navItems = document.querySelectorAll('.nav-links a');
 
@@ -1890,7 +1887,6 @@
                     current = section.getAttribute('id');
                 }
             });
-
             navItems.forEach(item => {
                 item.classList.remove('active');
                 if (item.getAttribute('href') === `#${current}`) {
@@ -1899,29 +1895,19 @@
             });
         }
 
-        // Fade-in Elements on scroll (Intersection Observer)
         const faders = document.querySelectorAll('.fade-in');
-        const appearOptions = {
-            threshold: 0.15,
-            rootMargin: "0px 0px -50px 0px"
-        };
+        const appearOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
 
         const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
             entries.forEach(entry => {
-                if (!entry.isIntersecting) {
-                    return;
-                } else {
-                    entry.target.classList.add('appear');
-                    appearOnScroll.unobserve(entry.target);
-                }
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('appear');
+                appearOnScroll.unobserve(entry.target);
             });
         }, appearOptions);
 
-        faders.forEach(fader => {
-            appearOnScroll.observe(fader);
-        });
+        faders.forEach(fader => appearOnScroll.observe(fader));
 
-        // Project Modals Content Database
         const projectData = {
             spam: {
                 title: "Spam Email Detector",
@@ -1980,42 +1966,27 @@
                 modalTitle.textContent = data.title;
                 modalBody.innerHTML = data.body;
                 modalOverlay.classList.add('active');
-                document.body.style.overflow = 'hidden'; // Prevent background scroll
+                document.body.style.overflow = 'hidden';
             }
         }
 
         function closeProjectModal(e) {
             if (e) e.stopPropagation();
             modalOverlay.classList.remove('active');
-            document.body.style.overflow = 'auto'; // Re-enable scroll
+            document.body.style.overflow = 'auto';
         }
 
-        // Form Submission Handler
         function handleFormSubmit(event, formId) {
             event.preventDefault();
             const form = document.getElementById(formId);
-            
-            // Extract values
-            let name, email, message;
-            if (formId === 'hero-contact-form') {
-                name = document.getElementById('hero-name').value;
-                email = document.getElementById('hero-email').value;
-                message = document.getElementById('hero-message').value;
-            } else {
-                name = document.getElementById('contact-name').value;
-                email = document.getElementById('contact-email').value;
-                message = document.getElementById('contact-message').value;
-            }
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const message = document.getElementById('contact-message').value;
 
-            // Web3Forms Access Key configuration
-            // To receive messages directly in your email, get a free key from https://web3forms.com
-            // and paste it below:
-            const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE"; 
-
+            const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
             const toast = document.getElementById('submit-toast');
 
             if (WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== "YOUR_ACCESS_KEY_HERE") {
-                // Submit via Web3Forms API in background
                 const formData = new FormData();
                 formData.append("access_key", WEB3FORMS_ACCESS_KEY);
                 formData.append("name", name);
@@ -2023,31 +1994,25 @@
                 formData.append("message", message);
                 formData.append("subject", `Portfolio Contact from ${name}`);
 
-                fetch("https://api.web3forms.com/submit", {
-                    method: "POST",
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        toast.querySelector('span').textContent = "Message sent successfully!";
-                        toast.classList.add('show');
-                        form.reset();
-                        setTimeout(() => { toast.classList.remove('show'); }, 4000);
-                    } else {
-                        throw new Error(data.message || "Submission failed");
-                    }
-                })
-                .catch(error => {
-                    console.error("Error submitting form:", error);
-                    // Fallback to mailto if API fails
-                    triggerMailtoFallback(name, email, message);
-                });
+                fetch("https://api.web3forms.com/submit", { method: "POST", body: formData })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            toast.querySelector('span').textContent = "Message sent successfully!";
+                            toast.classList.add('show');
+                            form.reset();
+                            setTimeout(() => { toast.classList.remove('show'); }, 4000);
+                        } else {
+                            throw new Error(data.message || "Submission failed");
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error:", error);
+                        triggerMailtoFallback(name, email, message);
+                    });
             } else {
-                // If no API key is configured, fallback to standard mailto link to ensure message delivery
                 triggerMailtoFallback(name, email, message);
-                
-                toast.querySelector('span').textContent = "Opening your email client to send message...";
+                toast.querySelector('span').textContent = "Opening your email client...";
                 toast.classList.add('show');
                 form.reset();
                 setTimeout(() => { toast.classList.remove('show'); }, 4000);
@@ -2057,31 +2022,19 @@
         function triggerMailtoFallback(name, email, message) {
             const subject = encodeURIComponent(`Portfolio Message from ${name}`);
             const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-            const mailtoUrl = `mailto:sakshibodke04@gmail.com?subject=${subject}&body=${body}`;
-            
-            // Open mailto link
-            window.location.href = mailtoUrl;
+            window.location.href = `mailto:sakshibodke04@gmail.com?subject=${subject}&body=${body}`;
         }
 
-        // Download/Print Resume Action
         function downloadResume() {
-            // Modify document title temporarily for file naming during PDF save
             const originalTitle = document.title;
             document.title = "Sakshi_Keshav_Bodke_Resume";
-            
-            // Open standard print dialog
             window.print();
-            
-            // Reset page title
             document.title = originalTitle;
-            
-            // Toast notification
             const toast = document.getElementById('submit-toast');
-            toast.querySelector('span').textContent = "Print layout triggered. Set destination as 'Save as PDF'!";
+            toast.querySelector('span').textContent = "Print dialog opened. Set destination as 'Save as PDF'!";
             toast.classList.add('show');
             setTimeout(() => {
                 toast.classList.remove('show');
-                // Reset toast text
                 toast.querySelector('span').textContent = "Message sent successfully! Thank you.";
             }, 5000);
         }
