@@ -1666,15 +1666,15 @@
             <div class="project-card">
                 <div class="project-header">
                     <h3>Spam Email Detector</h3>
-                    <p class="project-desc">Implemented a natural language spam classifier using Naive Bayes and Support Vector Machine algorithms, preprocessing text using TF-IDF vectorization to achieve over 95% classification accuracy.</p>
+                    <p class="project-desc">Developed an NLP spam detection web app in Flask. Trained a grid comparing Count/TF-IDF vectorizers across Naive Bayes, LR, SVM, and Random Forest, achieving 99.05% test accuracy. Integrates live predictions logged to an SQLite database.</p>
                 </div>
                 <div>
                     <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">Scikit-Learn</span>
+                        <span class="project-tag">Flask</span>
                         <span class="project-tag">NLP</span>
-                        <span class="project-tag">Naive Bayes</span>
-                        <span class="project-tag">SVM</span>
+                        <span class="project-tag">Scikit-Learn</span>
+                        <span class="project-tag">SQLite</span>
+                        <span class="project-tag">Vercel</span>
                     </div>
                     <button class="project-link" onclick="openProjectModal('spam')">
                         View Details <i class="fa-solid fa-arrow-right"></i>
@@ -1683,18 +1683,18 @@
             </div>
             <div class="project-card">
                 <div class="project-header">
-                    <h3>Data Analysis Dashboard</h3>
-                    <p class="project-desc">Developed an ETL and reporting pipeline with Pandas and SQL to construct charts showcasing key operations and user trends, making data reporting interactive and streamlined.</p>
+                    <h3>EduInsight AI</h3>
+                    <p class="project-desc">Developed an AI-powered student result and analytics portal in Django. Trains a Random Forest classifier to predict grades and pass/fail risk levels with 75% accuracy. Integrates batch CSV uploading, Chart.js cockpits, and ReportLab PDF compilation.</p>
                 </div>
                 <div>
                     <div class="project-tags">
-                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Django</span>
                         <span class="project-tag">Pandas</span>
-                        <span class="project-tag">SQL</span>
-                        <span class="project-tag">Matplotlib</span>
-                        <span class="project-tag">Data Viz</span>
+                        <span class="project-tag">Machine Learning</span>
+                        <span class="project-tag">Chart.js</span>
+                        <span class="project-tag">Vercel</span>
                     </div>
-                    <button class="project-link" onclick="openProjectModal('dashboard')">
+                    <button class="project-link" onclick="openProjectModal('eduinsight')">
                         View Details <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
@@ -1912,31 +1912,36 @@
             spam: {
                 title: "Spam Email Detector",
                 body: `
-                    <p><strong>Overview:</strong> Developed an email spam classifier as part of my data science study. The goal of the project was to create a highly accurate machine learning system that filters unsolicited spam mail.</p>
+                    <p><strong>Overview:</strong> Developed an end-to-end spam email classification and real-time security auditing console using Python and Flask, deployed live on Vercel.</p>
                     <h4>Key Accomplishments:</h4>
                     <ul>
-                        <li>Cleaned and preprocessed raw email body text using natural language processing tools (stemming, lemmatization, and removing stopwords).</li>
-                        <li>Transformed unstructured text into numerical features using the TF-IDF (Term Frequency-Inverse Document Frequency) method.</li>
-                        <li>Trained and evaluated both Naive Bayes and Support Vector Machine (SVM) models.</li>
-                        <li>Achieved an accuracy of <strong>95%+</strong> on the testing dataset, with balanced precision and recall.</li>
+                        <li>Engineered an NLP preprocessing pipeline using <strong>NLTK</strong> implementing regular expression normalizations (for URLs, emails, and digits), stopwords removal, and WordNet Lemmatization.</li>
+                        <li>Executed a comparative grid search evaluating 8 combinations of vectorizers (CountVectorizer, TfidfVectorizer) and machine learning classifiers (Multinomial Naive Bayes, Logistic Regression, Linear SVM, Random Forest).</li>
+                        <li>Achieved a peak test classification accuracy of <strong>99.05%</strong> and F1-Score of <strong>96.48%</strong> using the Count Vectorizer + Naive Bayes configuration.</li>
+                        <li>Built a live enterprise threat console showing capitalization ratios, exclamation densities, word distributions, and active risk flag checklists.</li>
+                        <li>Integrated an <strong>SQLite database</strong> backend to audit prediction transactions, displaying a real-time log history directly on the user dashboard.</li>
                     </ul>
                     <h4>Tech Stack:</h4>
-                    <p>Python, NumPy, Pandas, Scikit-Learn, NLTK, Jupyter Notebook.</p>
+                    <p>Flask, Python, NLTK, Scikit-Learn, SQLite, HTML5, CSS3, Bootstrap 5, Vercel.</p>
+                    <p><a href="https://spam-email-detector-nine.vercel.app/" target="_blank" class="btn btn-primary" style="display:inline-block; margin-top:10px; text-decoration:none; background-color:#3b82f6; color:white; padding:6px 12px; border-radius:6px; font-weight:600;">Visit Live Application <i class="fa-solid fa-external-link" style="font-size:0.8rem; margin-left:4px;"></i></a></p>
                 `
             },
-            dashboard: {
-                title: "Data Analysis Dashboard",
+            eduinsight: {
+                title: "EduInsight AI",
                 body: `
-                    <p><strong>Overview:</strong> Built a data analytics pipeline and reporting dashboard designed to help businesses visualize key business metrics, user engagement levels, and sales performance.</p>
+                    <p><strong>Overview:</strong> Developed an end-to-end Student Result & Academic Analytics Portal featuring role-based access control, automated ML grading predictions, and interactive reporting, deployed live on Vercel.</p>
                     <h4>Key Accomplishments:</h4>
                     <ul>
-                        <li>Created comprehensive ETL script structures in Python to process messy raw CSV and SQL data.</li>
-                        <li>Calculated KPI metrics (Active Users, Monthly Recurring Revenue, Conversion Rates) with Pandas aggregation.</li>
-                        <li>Designed beautiful, custom visual graphs using Matplotlib and Seaborn.</li>
-                        <li>Utilized advanced SQL grouping, join queries, and subqueries to filter customer demographic information.</li>
+                        <li>Implemented role-based dashboards (Admin, Teacher, Student) using Django's custom authentication and decorators.</li>
+                        <li>Trained and integrated a <strong>Random Forest Classifier</strong> using scikit-learn to automatically predict student grade levels (A, B, C, D, F) and pass/fail risk scores with 75% accuracy.</li>
+                        <li>Developed batch grading sheets parser using <strong>Pandas</strong> to upload and process student results in CSV/Excel formats, dynamically mapping and matching student profiles.</li>
+                        <li>Created interactive data visualization cockpit using <strong>Chart.js</strong> displaying subject-wise grade curves and pass/fail distributions.</li>
+                        <li>Programmed automated PDF generator using <strong>ReportLab</strong> to compile and export custom student report cards with low attendance warnings and AI-generated grading advice.</li>
+                        <li>Configured serverless SQLite routing to writable directories for auto-migrations and data seeding on cold start.</li>
                     </ul>
                     <h4>Tech Stack:</h4>
-                    <p>Python, Pandas, SQL (SQLite/PostgreSQL), Matplotlib, Seaborn, VS Code.</p>
+                    <p>Django, Python, Scikit-Learn, Pandas, ReportLab, SQLite, Chart.js, HTML5, CSS3, Vercel.</p>
+                    <p><a href="https://edu-insight-ai-six.vercel.app/" target="_blank" class="btn btn-primary" style="display:inline-block; margin-top:10px; text-decoration:none; background-color:#3b82f6; color:white; padding:6px 12px; border-radius:6px; font-weight:600;">Visit Live Application <i class="fa-solid fa-external-link" style="font-size:0.8rem; margin-left:4px;"></i></a></p>
                 `
             },
             aadhaar: {
